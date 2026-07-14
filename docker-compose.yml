@@ -1,0 +1,38 @@
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres_api_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: api_rest_db
+    ports:
+      - "5437:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - api_network
+
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_api_db
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: adminpassword
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    networks:
+      - api_network
+
+volumes:
+  pgdata:
+
+networks:
+  api_network:
+    driver: bridge
